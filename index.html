@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>tiny question 💌</title>
+
+    <style>
+        body{
+            background: linear-gradient(135deg, #ffd6e8, #d7f0ff, #fff1c9);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            flex-direction:column;
+            font-family: "DM Serif Display", serif;
+            text-align:center;
+            overflow:hidden;
+        }
+
+        .box{
+            background: rgba(255,255,255,0.7);
+            padding:40px;
+            border-radius:30px;
+            box-shadow: 0 10px 30px rgba(255, 150, 180, 0.3);
+        }
+
+        h1{
+            color:#ff6fae;
+            font-size:45px;
+        }
+
+        p{
+            color:#8b6f9f;
+            font-size:20px;
+        }
+
+        button{
+            font-size:24px;
+            padding:15px 30px;
+            margin:15px;
+            border:none;
+            border-radius:25px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        #yesBtn{
+            background:#ff9ecf;
+            color:white;
+        }
+
+        #yesBtn:hover{
+            transform:scale(1.15);
+            background:#ff7abb;
+        }
+
+        #noBtn{
+            background:#c8e7ff;
+            color:#5d7fa3;
+            position:relative;
+        }
+
+        .heart{
+            position:absolute;
+            font-size:25px;
+            animation: float 4s linear infinite;
+            opacity:0.8;
+        }
+
+        @keyframes float{
+            from{
+                transform: translateY(100vh);
+            }
+            to{
+                transform: translateY(-120vh);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h1>baby do you love me?..</h1>
+        <p>dear my pookie dookie wookie..</p>
+
+        <button id="yesBtn" onclick="window.location.href='yes.html'">
+            yes.. 
+        </button>
+
+        <button id="noBtn">
+            no... 😭
+        </button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+
+        noBtn.addEventListener("mouseover", function(){
+            noBtn.style.position = "absolute";
+            noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+            noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+        });
+
+        const emojis = ["❤️", "💕", "🤍", "🌸", "🍀", "🧸", "🐱"];
+
+        setInterval(function(){
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(function(){
+                heart.remove();
+            }, 6000);
+        }, 500);
+    </script>
+
+</body>
+</html>
